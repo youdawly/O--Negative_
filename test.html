@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف المريض الطبي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            margin: 0;
+            color: #333;
+        }
+        
+        .medical-card {
+            max-width: 1200px;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            position: relative;
+        }
+        
+        .medical-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to bottom, #4b6cb7, #182848);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+        
+        th {
+            background-color: #4b6cb7;
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: right;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9f0ff;
+            transform: scale(1.005);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        
+        .emergency {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .blood-type {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 40px;
+        }
+        
+        .no-issue {
+            color: #27ae60;
+        }
+        
+        .has-issue {
+            color: #e67e22;
+        }
+        
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            th, td {
+                min-width: 150px;
+            }
+        }
+        
+        .medical-icon {
+            margin-left: 8px;
+            color: #4b6cb7;
+        }
+        
+        .name-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .first-name, .last-name {
+            padding: 5px 10px;
+            background-color: #f0f4ff;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="medical-card">
+        <div class="card-header">
+            <i class="fas fa-file-medical medical-icon"></i>
+            ملف المريض الطبي
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user medical-icon"></i> الاسم</th>
+                    <th><i class="fas fa-heartbeat medical-icon"></i> الأمراض المزمنة</th>
+                    <th><i class="fas fa-procedures medical-icon"></i> العمليات السابقة</th>
+                    <th><i class="fas fa-tint medical-icon"></i> فصيلة الدم</th>
+                    <th><i class="fas fa-notes-medical medical-icon"></i> الانتكاسات الصحية</th>
+                    <th><i class="fas fa-wheelchair medical-icon"></i> الإعاقات</th>
+                    <th><i class="fas fa-shield-alt medical-icon"></i> التأمين الصحي</th>
+                    <th><i class="fas fa-allergies medical-icon"></i> الحساسية</th>
+                    <th><i class="fas fa-virus medical-icon"></i> الأمراض المعدية</th>
+                    <th><i class="fas fa-syringe medical-icon"></i> التطعيمات</th>
+                    <th><i class="fas fa-phone-alt medical-icon"></i> أرقام الهواتف للطوارئ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="name-container">
+                            <span class="first-name">يوسف</span>
+                            <span class="last-name">عادل</span>
+                        </div>
+                    </td>
+                    <td class="no-issue">لا أعاني من أي أمراض مزمنة</td>
+                    <td class="no-issue">لم أقوم بأي عمليات سابقة</td>
+                    <td><span class="blood-type">A+</span></td>
+                    <td class="no-issue">لا أعاني من أي انتكاسات صحية</td>
+                    <td class="no-issue">لا أعاني من أي إعاقات</td>
+                    <td>مستشفى التأمين الصحي بمساكن إسكو</td>
+                    <td class="no-issue">لا أعاني من أي حساسية</td>
+                    <td class="has-issue">عندي برد</td>
+                    <td>قمت بعمل تطعيم فيروس سي وحصلت على سالب</td>
+                    <td class="emergency">01287654323</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
